@@ -1,6 +1,6 @@
 """مراقب الخضراء: يسحب Sentinel-2 ويحسب حالة كل حديقة ويكتب site/data.enc مشفّراً.
 الأسرار الثلاثة (EE_KEY, PARKS_DATA, APP_PASSWORD) تُقرأ من GitHub Secrets ولا تُطبع."""
-import gzip, json, math, os, sys, time
+import base64, gzip, json, math, os, sys, time, urllib.request
 import numpy as np, pandas as pd, ee
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.hashes import SHA256
@@ -23,6 +23,43 @@ def secret(name):
     if not v:
         sys.exit(f'ERROR: secret {name} is missing. Add it in Settings > Secrets and variables > Actions.')
     return v
+
+
+def read_places(text):
+    """النص القديم JSON، والجديد KGM2: ملف gzip بترميز base64، وبعده رابط التعديلات إن وُجد"""
+    url = ''
+    if 'https://script.google.com/' in text:
+        text, url = text.split('https://script.google.com/', 1)
+        url = 'https://script.google.com/' + url.split()[0]
+    if text.startswith('KGM2:'):
+        text = gzip.decompress(base64.b64decode(''.join(text[5:].split()), validate=True)).decode()
+    d = json.loads(text)
+    return d['parks'], d.get('sites', []), url
+
+
+def load_edits(url):
+    for wait in (5, 20, 0):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r:
+                d = json.load(r)
+            if d.get('ok'):
+                return {int(e['id']): e for e in d['edits']}
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+        time.sleep(wait)
+    return None
+
+
+def regroup(parks, sites, edits):
+    """المراقبة للمواقع المنفّذة حسب آخر تعديل. الصنف الأصلي (kind) يبقى كما في الرسالة."""
+    mon, rest, since = [], [], {}
+    for p in parks + sites:
+        e, k0 = edits.get(p['park_id']), p.get('kind', 'impl')
+        k = e['kind'] if e else k0
+        (mon if k.startswith('impl') else rest).append(p)
+        if k.startswith('impl') and not k0.startswith('impl'):
+            since[p['park_id']] = str(e['at'])[:10]
+    return mon, rest, since
 
 
 def to_ee(parks):
@@ -110,7 +147,8 @@ def classify(d, parks, asof):
     rows = []
     for p in parks:
         r = rec[rec.park_id == p['park_id']]
-        row = {'park_id': p['park_id'], 'name': p.get('name', ''), 'area_m2': p['area_m2'], 'note': p.get('note', ''),
+        row = {'park_id': p['park_id'], 'name': p.get('name', ''), 'area_m2': p['area_m2'], 'note': p.get('note', ''), 'kind': p.get('kind', 'impl'),
+               **{k: p[k] for k in ('near', 'text', 'facts', 'need') if k in p},
                'lat': p['lat'], 'lon': p['lon'], 'weeks_used': len(r), 'status': 'no_data'}
         if len(r) >= 2:
             use_re = p['area_m2'] >= MIN_NDRE_AREA and r.NDRE_base.notna().all()
@@ -140,7 +178,7 @@ def clean(x):
     return x
 
 
-def build(ts, parks, weeks):
+def build(ts, parks, weeks, sites=()):
     d, asof = anomalies(ts), weeks[-1]
     rows = classify(d, parks, asof)
     before = {r['park_id']: r['status'] for r in classify(d, parks, weeks[-2])}
@@ -155,7 +193,7 @@ def build(ts, parks, weeks):
     out = clean(rows)
     for r, src in zip(out, rows):
         r['ring'], r['lat'], r['lon'] = src['ring'], src['lat'], src['lon']
-    return {'schema': 2, 'week': asof, 'generated_at': pd.Timestamp.now('UTC').strftime('%Y-%m-%dT%H:%M:%SZ'), 'parks': out}
+    return {'schema': 2, 'week': asof, 'generated_at': pd.Timestamp.now('UTC').strftime('%Y-%m-%dT%H:%M:%SZ'), 'parks': out, 'sites': list(sites)}
 
 
 def encrypt(obj, password):
@@ -176,14 +214,18 @@ def main():
     if len(password) < 12:
         sys.exit('ERROR: APP_PASSWORD must be at least 12 characters.')
     try:
-        parks = json.loads(secret('PARKS_DATA'))['parks']
-    except (ValueError, KeyError, TypeError):
-        sys.exit('ERROR: PARKS_DATA is incomplete. Copy the whole text of PARKS_DATA.txt again.')
+        parks, sites, url = read_places(secret('PARKS_DATA'))
+    except (ValueError, KeyError, TypeError, OSError, EOFError):
+        sys.exit('ERROR: PARKS_DATA is incomplete. Copy the whole text of the PARKS_DATA file again.')
     try:
         info = json.loads(key)
         cred = ee.ServiceAccountCredentials(info['client_email'], key_data=key)
     except (ValueError, KeyError, TypeError):
         sys.exit('ERROR: EE_KEY is incomplete. Copy the whole text of the JSON key file again.')
+    edits = load_edits(url) if url else {}
+    if url:
+        print('Edits: OK' if edits is not None else 'Edits: not reachable, thesis status used', flush=True)
+    parks, sites, since = regroup(parks, sites, edits or {})
     ee.Initialize(cred, project=info['project_id'])
     pts = [c for p in parks for c in p['ring']]
     bbox = [min(x for x, _ in pts), min(y for _, y in pts), max(x for x, _ in pts), max(y for _, y in pts)]
@@ -195,7 +237,10 @@ def main():
     ts = pd.concat(parts, ignore_index=True)
     if len(ts) != len(weeks) * len(parks):
         sys.exit(f'ERROR: expected {len(weeks) * len(parks)} rows, got {len(ts)}. Old data was kept.')
-    res = build(ts, parks, weeks)
+    for i, day in since.items():   # قراءات ما قبل التنفيذ لا تدخل في «المعتاد»
+        ts.loc[(ts.park_id == i) & (ts.week < day), ['NDVI', 'NDRE']] = np.nan
+    res = build(ts, parks, weeks, sites)
+    res['edit_url'] = url
     with open(OUT, 'wb') as f:
         f.write(encrypt(res, password))
     print('RESULT: OK')   # سجل التشغيل عام، لذلك لا تُطبع أي نتيجة عن الحدائق
