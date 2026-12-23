@@ -13,7 +13,8 @@ BASE_YEARS, WINDOW_DAYS, RECENT_DAYS = 5, 21, 42
 DROP_NDVI, DROP_NDRE, Z_MIN = 0.05, 0.03, 1.5
 GREEN_NDVI, MIN_NDRE_AREA = 0.20, 3000
 SALT, ROUNDS = b'kirkuk-green-monitor:v1', 600_000
-COLS = ['park_id', 'week', 'n_img', 'NDVI', 'NDRE', 'valid', 'green']
+COLS = ['park_id', 'week', 'n_img', 'NDVI', 'NDRE', 'valid', 'green', 'NDVI_pl']
+PLANT_NDVI, HEALTH_REF_Q, HEALTH_MIN_PARKS = 0.30, 0.75, 20
 ORDER = {'declining': 0, 'converted': 1, 'watch': 2, 'no_data': 3, 'stable': 4}
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'site', 'data.enc')
 
@@ -76,10 +77,28 @@ def prep(img):
             .copyProperties(img, ['system:time_start']))
 
 
-def weekly_fc(weeks, fc, bbox):
+def s2col(bbox):
     csp = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED')
-    s2 = (ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED').filterBounds(ee.Geometry.BBox(*bbox))
-          .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', MAX_CLOUD)).linkCollection(csp, ['cs_cdf']))
+    return (ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED').filterBounds(ee.Geometry.BBox(*bbox))
+            .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', MAX_CLOUD)).linkCollection(csp, ['cs_cdf']))
+
+
+def planted_mask(bbox, last_year):
+    """المزروع: بكسل وصل وسيط NDVI ربيعه (آذار-أيار) 0.30 في سنة واحدة على الأقل منذ 2021"""
+    s2, start = s2col(bbox), int(HISTORY_START[:4])
+    sp = [s2.filterDate(f'{y}-03-01', f'{y}-06-01').map(prep).select('NDVI').median() for y in range(start, last_year + 1)]
+    return ee.ImageCollection(sp).max().gte(PLANT_NDVI).unmask(0).rename('planted')
+
+
+def planted_area(fc, planted):
+    a = ee.Image.pixelArea()
+    img = a.multiply(planted).rename('planted_m2').addBands(a.rename('poly_m2'))
+    r = img.reduceRegions(collection=fc, reducer=ee.Reducer.sum(), scale=10, crs='EPSG:32638', tileScale=2).getInfo()
+    return {f['properties']['park_id']: f['properties'].get('planted_m2') for f in r['features']}
+
+
+def weekly_fc(weeks, fc, bbox, planted=None):
+    s2 = s2col(bbox)
     empty = ee.ImageCollection([ee.Image.constant([0, 0]).rename(['NDVI', 'NDRE']).toFloat().updateMask(0)])
 
     def one(w):
@@ -88,23 +107,24 @@ def weekly_fc(weeks, fc, bbox):
         m = ee.ImageCollection(col.map(prep)).merge(empty).median()
         ndvi = m.select('NDVI')
         img = (m.addBands(ndvi.mask().unmask(0).rename('valid'))
-                .addBands(ndvi.gte(GREEN_NDVI).rename('green')))
+                .addBands(ndvi.gte(GREEN_NDVI).rename('green'))
+                .addBands(ndvi.updateMask(planted).rename('NDVI_pl')))
         r = img.reduceRegions(collection=fc, reducer=ee.Reducer.mean(), scale=10, crs='EPSG:32638', tileScale=2)
         n = col.size()
         return r.map(lambda f: f.set({'week': d.format('YYYY-MM-dd'), 'n_img': n}))
     return ee.FeatureCollection(ee.List(weeks).map(one)).flatten().select(COLS, None, False)
 
 
-def fetch(weeks, fc, bbox, tries=5):
+def fetch(weeks, fc, bbox, planted, tries=5):
     for k in range(tries):
         try:
-            feats = weekly_fc(weeks, fc, bbox).getInfo()['features']
+            feats = weekly_fc(weeks, fc, bbox, planted).getInfo()['features']
             return pd.DataFrame([f['properties'] for f in feats]).reindex(columns=COLS)
         except ee.EEException as e:
             msg = str(e).lower()
             if any(t in msg for t in ('timed out', 'memory', 'too large', 'payload')) and len(weeks) > 1:
                 h = len(weeks) // 2
-                return pd.concat([fetch(weeks[:h], fc, bbox), fetch(weeks[h:], fc, bbox)])
+                return pd.concat([fetch(weeks[:h], fc, bbox, planted), fetch(weeks[h:], fc, bbox, planted)])
             if k == tries - 1 or not any(t in msg for t in ('too many', 'internal', 'timed out', 'unavailable', 'quota')):
                 raise
             time.sleep(10 * 2 ** k)
@@ -178,6 +198,26 @@ def clean(x):
     return x
 
 
+def health(d, asof):
+    """مؤشر الصحة: NDVI داخل المزروع ÷ المئين 75 للحدائق بنفس الأسبوع ×100. القيمة الحالية = وسيط آخر 4 أسابيع صالحة"""
+    if 'NDVI_pl' not in d or d.NDVI_pl.notna().sum() == 0:
+        return {}
+    x = d[d.NDVI_pl.notna() & (d.date <= pd.Timestamp(asof))].copy()
+    g = x.groupby('week').NDVI_pl
+    x['ref'], x['n'] = g.transform(lambda v: v.quantile(HEALTH_REF_Q)), g.transform('count')
+    x = x[x.n >= HEALTH_MIN_PARKS]
+    x['HI'] = (x.NDVI_pl / x.ref * 100).clip(upper=150)
+    out = {}
+    for k, gg in x.sort_values('date').groupby('park_id'):
+        last = gg.tail(4)
+        if len(last) and last.date.iloc[-1] > pd.Timestamp(asof) - pd.Timedelta(days=RECENT_DAYS * 2):
+            h = float(last.HI.median())
+            out[k] = {'health': h, 'health_cls': 'good' if h >= 80 else 'mid' if h >= 60 else 'weak', 'ndvi_pl': float(last.NDVI_pl.median())}
+        sp = gg[gg.date.dt.month.between(3, 5)]
+        out.setdefault(k, {})['health_years'] = [[int(y), float(v.HI.median())] for y, v in sp.groupby(sp.date.dt.year) if len(v) >= 3]
+    return out
+
+
 def years(d):
     """لكل حديقة ولكل سنة: وسيط NDVI الربيع (آذار-أيار)، وقمته (المئين 90)، ونسبة الخضرة في الربيع، ووسيط الصيف (تموز-آب)"""
     m, y, out = d.date.dt.month, d.date.dt.year, {}
@@ -199,9 +239,10 @@ def build(ts, parks, weeks, sites=()):
     ser = {k: [[r.week, r.NDVI, r.NDVI_base, r.NDRE, r.NDRE_base] for r in g.sort_values('date').itertuples()]
            for k, g in yr.groupby('park_id')}
     ring = {p['park_id']: p['ring'] for p in parks}
-    yrs = years(d)
+    yrs, hl = years(d), health(d, asof)
     for r in rows:
         r['years'] = yrs.get(r['park_id'], [])
+        r.update(hl.get(r['park_id'], {}))
         r['new'] = r['status'] == 'declining' and before[r['park_id']] != 'declining'
         r['series'], r['ring'] = ser.get(r['park_id'], []), [[round(x, 6), round(y, 6)] for x, y in ring[r['park_id']]]
     rows.sort(key=lambda r: (ORDER[r['status']], r.get('ndvi_change_adj', 0)))
@@ -245,9 +286,17 @@ def main():
     pts = [c for p in parks for c in p['ring']]
     bbox = [min(x for x, _ in pts), min(y for _, y in pts), max(x for x, _ in pts), max(y for _, y in pts)]
     weeks, fc, parts = all_weeks(), to_ee(parks), []
+    planted = planted_mask(bbox, int(weeks[-1][:4]))
+    try:
+        pa = planted_area(fc, planted)
+    except ee.EEException:
+        pa = {}
+    for p in parks:
+        if pa.get(p['park_id']) is not None:
+            p['planted_m2'] = pa[p['park_id']]
     print(f'Parks: {len(parks)} | Weeks: {len(weeks)} | Last week starts: {weeks[-1]}', flush=True)
     for i in range(0, len(weeks), 12):
-        parts.append(fetch(weeks[i:i + 12], fc, bbox))
+        parts.append(fetch(weeks[i:i + 12], fc, bbox, planted))
         print(f'{min(i + 12, len(weeks))}/{len(weeks)}', flush=True)
     ts = pd.concat(parts, ignore_index=True)
     if len(ts) != len(weeks) * len(parks):
