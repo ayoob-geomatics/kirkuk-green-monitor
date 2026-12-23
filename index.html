@@ -55,6 +55,15 @@ h2{font-size:20px;line-height:1.3}#about{margin-top:34px;padding-top:20px;border
 #eform label{display:block;margin:16px 0 6px;font-weight:500}#eform textarea,#eform select,#eform .f,#rnote textarea,#goe .f{width:100%;min-height:48px;padding:10px 12px;font:inherit;font-size:16px;color:inherit;border:1px solid var(--mute);border-radius:10px;background:var(--bg)}#eform .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}#eerr{min-height:1.6em;margin-top:10px;color:var(--declining);font-weight:500}#goe{display:grid;grid-template-columns:1fr auto;gap:10px;margin:14px 0}.lgi{border-top:1px solid var(--line);padding:12px 0}.lgi.off{opacity:.6}.lgi a{color:inherit;font-weight:700}#rnote{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:4px 14px}#rnote summary{min-height:44px;display:flex;align-items:center;font-weight:500;cursor:pointer}#rnote .btn{margin:10px 0}.ltr{direction:ltr;unicode-bidi:isolate}
 #toast{position:fixed;z-index:8;inset:auto 16px calc(var(--nav) + 16px);max-width:420px;margin-inline:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 16px;text-align:center}
 #gate{position:fixed;inset:0;z-index:9;background:var(--head);color:#fff;display:grid;place-items:center;padding:20px;overflow:auto}#gate form{width:min(380px,100%)}.lg{display:flex;gap:16px;align-items:center;justify-content:center;background:#fff;border-radius:14px;padding:12px 14px}.lg img{height:76px;width:auto}#about .lg{border:1px solid var(--line);width:fit-content;max-width:100%;margin:14px 0}#gate h2{font-size:32px;margin:12px 0 6px}#gate label{display:block;margin:18px 0 6px}#gate input{width:100%;height:50px;border:0;border-radius:10px;padding:0 12px;font-size:16px;background:#fff;color:#18220f;direction:ltr}#gate button{width:100%;min-height:50px;margin-top:12px;border:0;border-radius:10px;background:#f2c14e;color:#2b1f00;font-weight:700}#gerr{min-height:1.6em;margin-top:10px;color:#ffd88a}
+.yr{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:15px}.yr th{font-size:13px;color:var(--mute);font-weight:500;text-align:start;padding:6px 4px;border-bottom:1px solid var(--line)}.yr td{padding:8px 4px;border-bottom:1px solid var(--line)}.yr .bar{height:8px;border-radius:4px;background:var(--stable);min-width:2px}.yr .lo td{background:light-dark(#fdecea,#3a1612)}.yr .lo .bar{background:var(--declining)}
+.legal{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0}.legal .v{border:0;padding:6px 0 2px;font-weight:700;font-size:17px}.legal dl{margin:6px 0 0}.legal dl div{display:grid;grid-template-columns:minmax(120px,45%) 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.legal dt{color:var(--mute);font-size:14px}.legal dd{margin:0;font-weight:500}.ok{color:var(--stable)}.bad{color:var(--declining)}.unk{color:var(--watch)}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.big3>div{border:1px solid var(--line);border-radius:12px;padding:10px}.big3 b{display:block;font-size:22px;line-height:1.25}.big3 span{font-size:13px;color:var(--mute)}
+#msf{margin-bottom:6px;max-width:420px}#msf .q{margin:0;height:46px;box-shadow:0 2px 8px #0003}#zoom{top:calc(172px + env(safe-area-inset-top,0px))}#zoom .w{font-size:12px}@media(max-width:899px){#zoom button{width:42px;height:42px}}
+#mbox{position:absolute;inset:auto 10px calc(var(--nav) + 44px);max-width:460px;margin-inline:auto;background:var(--bg);border-radius:14px;padding:12px 14px;box-shadow:0 4px 18px #0005}#mbox .row{margin-top:8px;gap:8px}#mbox .btn{min-height:44px;flex:1 1 90px}
+#buf path{vector-effect:none!important;stroke-width:600!important;stroke-linejoin:round;fill-opacity:1!important}#map.sat #buf path{stroke-width:600!important}#buf{pointer-events:none}
+.st2{width:100%;border-collapse:collapse;margin:8px 0 18px}.st2 td,.st2 th{padding:9px 4px;border-bottom:1px solid var(--line);text-align:start}.st2 th{font-size:13px;color:var(--mute);font-weight:500}.st2 td:not(:first-child),.st2 th:not(:first-child){text-align:end}
+#leg{border:1px solid var(--line);border-radius:10px;padding:4px 14px;margin-top:16px}#leg summary{min-height:44px;display:flex;align-items:center;font-weight:500;cursor:pointer}#leg .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:520px){#leg .three{grid-template-columns:1fr}}
+.xp{display:flex;gap:8px;margin:6px 0 4px}.xp .btn{flex:1;min-height:44px;font-size:14px}
 @media(min-width:900px){:root{--nav:0px;--rail:104px}nav{inset:0 0 0 auto;width:var(--rail);height:auto;flex-direction:column;padding:24px 0;gap:8px;border:0;border-inline-end:1px solid var(--line)}nav a{flex:none;min-height:72px}.view{margin-right:var(--rail)}.in,.top>*{max-width:980px}#tiles{grid-template-columns:repeat(4,minmax(0,1fr))}#card{inset:auto 80px 20px auto;width:400px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{@page{size:A4;margin:0}body>*:not(#v-report),#v-report .in>*:not(#paper){display:none!important}#v-report,.in{margin:0!important;padding:0!important;max-width:none!important;min-height:0}#paper img{border:0;margin:0;width:210mm;height:296mm;break-after:page}#paper img:last-child{break-after:auto}}
@@ -65,17 +74,18 @@ h2{font-size:20px;line-height:1.3}#about{margin-top:34px;padding-top:20px;border
 <div class="top"><p>مراقب الخضراء – كركوك</p><h1 id="title">جارٍ تحميل البيانات</h1><p id="sub"></p><p id="stale" role="status" hidden></p><button class="btn" id="inst" hidden>تثبيت التطبيق</button></div>
 <div class="in"><div id="tiles"></div><h2 id="ah">تحتاج كشفاً ميدانياً</h2><ul class="list" id="alerts"></ul>
 <h2 style="margin-top:30px">كل المواقع الخضراء</h2><p class="mute" id="kn"></p><div id="kinds"></div>
-<div class="row"><a class="btn go" href="#map">افتح الخريطة</a><a class="btn" href="#report-all">التقرير العام</a></div>
+<div class="row"><a class="btn go" href="#map">افتح الخريطة</a><a class="btn" href="#stats">الإحصائيات</a><a class="btn" href="#report-all">التقرير العام</a></div>
 <section id="about" aria-labelledby="abh"><h2 id="abh">عن البرنامج</h2><div class="lg"><img data-lg="uni" alt="شعار الجامعة التقنية الشمالية"><img data-lg="col" alt="شعار الكلية التقنية الهندسية كركوك"><img data-lg="dep" alt="شعار قسم هندسة تقنيات المساحة"></div><p><b>طلبة ماجستير الجيوماتكس، قسم هندسة تقنيات المساحة</b></p><p>هذا البرنامج جزء من بحث ماجستير في الجيوماتكس.</p><dl><dt>إعداد الطالب</dt><dd>أيوب عبد الواحد محمود</dd><dt>بإشراف</dt><dd>د. مصطفى رضا مزعل</dd><dd>أ.د. بيسواجيت برادهان <span class="num mute">Biswajeet Pradhan</span></dd></dl><p class="mute">الكلية التقنية الهندسية / كركوك، الجامعة التقنية الشمالية</p></section></div>
 </section>
 <section class="view" id="v-map" hidden>
-<svg id="map" role="img" aria-label="مواقع الحدائق ملونة حسب الحالة. صفحة الحدائق تعرض المعلومات نفسها كقائمة."><g id="t"></g><g id="g"></g><circle id="me" r="8" fill="#0a6cff" stroke="#fff" stroke-width="3" visibility="hidden"/></svg>
-<div id="mtop"><div class="seg2" data-modes></div><div class="chips" data-chips></div></div>
-<div id="zoom"><button id="zin" aria-label="تكبير">+</button><button id="zout" aria-label="تصغير">−</button><button id="zall" class="s" aria-label="كل المدينة">الكل</button><button id="loc" class="s">موقعي</button><button data-base="sat" class="s" aria-pressed="false">فضائية</button><button data-base="osm" class="s" aria-pressed="true">شوارع</button></div>
+<svg id="map" role="img" aria-label="مواقع الحدائق ملونة حسب الحالة. صفحة الحدائق تعرض المعلومات نفسها كقائمة."><g id="t"></g><g id="buf" opacity=".2" hidden></g><g id="g"></g><g id="mg"></g><g id="qp" visibility="hidden"><circle r="13" fill="#e01b24" stroke="#fff" stroke-width="3"/><circle r="4" fill="#fff"/></g><circle id="me" r="8" fill="#0a6cff" stroke="#fff" stroke-width="3" visibility="hidden"/></svg>
+<div id="mtop"><form id="msf" role="search"><input class="q" id="mq" type="search" enterkeyhint="search" placeholder="رقم موقع أو إحداثيات" aria-label="ابحث برقم الموقع أو بالإحداثيات"></form><div class="seg2" data-modes></div><div class="chips" data-chips></div></div>
+<div id="zoom"><button id="zin" aria-label="تكبير">+</button><button id="zout" aria-label="تصغير">−</button><button id="zall" class="s" aria-label="كل المدينة">الكل</button><button id="loc" class="s">موقعي</button><button data-base="sat" class="s" aria-pressed="false">فضائية</button><button data-base="osm" class="s" aria-pressed="true">شوارع</button><button id="bufb" class="s w" aria-pressed="false">300 م</button><button id="mea" class="s" aria-pressed="false">قياس</button></div>
 <div id="foot"><div id="scale"><span></span><i></i></div><a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
-<div id="card" hidden></div>
+<div id="card" hidden></div><div id="mbox" hidden></div>
 </section>
-<section class="view" id="v-parks" hidden><div class="top"><h1>المواقع</h1></div><div class="in"><input class="q" id="q" type="search" placeholder="رقم الموقع" aria-label="ابحث برقم الموقع"><div class="seg2" data-modes></div><div class="chips" data-chips></div><ul class="list" id="list"></ul></div></section>
+<section class="view" id="v-parks" hidden><div class="top"><h1>المواقع</h1></div><div class="in"><input class="q" id="q" type="search" placeholder="رقم الموقع أو إحداثيات" aria-label="ابحث برقم الموقع أو بالإحداثيات"><div class="seg2" data-modes></div><div class="chips" data-chips></div><div class="xp"><button class="btn" id="xcsv">تصدير Excel</button><button class="btn" id="xkml">تصدير KML</button></div><p class="mute" id="ln"></p><ul class="list" id="list"></ul></div></section>
+<section class="view" id="v-stats" hidden><div class="top"><h1>الإحصائيات</h1><p>أرقام المدينة كلها من قاعدة البيانات والمراقبة الأسبوعية.</p></div><div class="in" id="stats"></div></section>
 <section class="view" id="v-park" hidden><div class="in" id="detail"></div></section>
 <section class="view" id="v-visit" hidden><div class="in"><div class="hd"><h2 id="vt"></h2><button class="x" data-back aria-label="رجوع">✕</button></div>
 <form id="vform"><label for="vd">تاريخ الكشف</label><input class="f" id="vd" type="date" required><label for="vn">اسم الكاشف</label><input class="f" id="vn" autocomplete="name" required>
@@ -85,17 +95,19 @@ h2{font-size:20px;line-height:1.3}#about{margin-top:34px;padding-top:20px;border
 <div class="row"><button class="btn go">حفظ الكشف</button></div><p class="mute" style="margin-top:12px">يُحفظ الكشف على هذا الجهاز فقط ويظهر في تقرير الموقع. أرسل التقرير حتى تبقى منه نسخة.</p></form></div></section>
 <section class="view" id="v-edits" hidden><div class="top"><h1>التعديل</h1><p>للموظفين المختصين فقط. كل تعديل يحتاج رقم الموظف ورمزه الخاص.</p></div><div class="in"><p class="warn" id="eoff" hidden>التعديل غير مفعّل بعد.</p><form id="goe"><input class="f" id="gid" inputmode="numeric" placeholder="رقم الموقع، مثل 12 أو م5" aria-label="رقم الموقع المطلوب تعديله" required><button class="btn go">تعديل</button></form><h2>سجل التعديلات</h2><p class="mute" id="elog0"></p><div id="elog"></div></div></section>
 <section class="view" id="v-edit" hidden><div class="in"><div class="hd"><h2 id="et"></h2><button class="x" data-back aria-label="رجوع">✕</button></div><p class="mute" id="eh"></p>
-<form id="eform" autocomplete="off"><label for="ek">الصنف</label><select id="ek"></select><label for="en">اسم الموقع (اختياري)</label><input class="f" id="en" maxlength="80"><label for="eo">ملاحظة تظهر في التفاصيل والتقرير (اختياري)</label><textarea id="eo" rows="3" maxlength="600"></textarea><label for="ew">سبب التعديل</label><input class="f" id="ew" maxlength="300" placeholder="مثل: كشف ميداني، أو كتاب رسمي رقم كذا" required>
+<form id="eform" autocomplete="off"><label for="ek">الصنف</label><select id="ek"></select><label for="en">اسم الموقع (اختياري)</label><input class="f" id="en" maxlength="80"><label for="eo">ملاحظة تظهر في التفاصيل والتقرير (اختياري)</label><textarea id="eo" rows="3" maxlength="600"></textarea><details id="leg"><summary>الوضع القانوني للأرض (للمواقع غير المنفّذة والمقترحة)</summary><div class="three"><div><label for="lo">أرض مطفأة؟</label><select id="lo"></select></div><div><label for="le">تجاوز أو استيلاء؟</label><select id="le"></select></div><div><label for="lx">عائدة لجهة أخرى؟</label><select id="lx"></select></div></div>
+<label for="lw">الجهة المالكة في السجلات</label><input class="f" id="lw" maxlength="80" placeholder="مثل: بلدية كركوك"><label for="lt">جنس الأرض</label><input class="f" id="lt" maxlength="80" placeholder="مثل: ملك صرف، أميرية"><label for="lp">رقم القطعة والمقاطعة</label><input class="f" id="lp" maxlength="80" placeholder="مثل: 12/45 م7 كركوك"></details>
+<label for="ew">سبب التعديل</label><input class="f" id="ew" maxlength="300" placeholder="مثل: كشف ميداني، أو كتاب رسمي رقم كذا" required>
 <div class="two"><div><label for="ee">رقم الموظف</label><select id="ee" required></select></div><div><label for="ec">الرمز الخاص</label><input class="f" id="ec" type="password" inputmode="numeric" autocomplete="off" required></div></div><label for="eb">اسمك (يُحفظ في السجل ولا يظهر في البرنامج)</label><input class="f" id="eb" maxlength="60" required>
 <p id="eerr" role="alert"></p><div class="row"><button class="btn go" id="es">حفظ التعديل</button><button class="btn" type="button" id="eu">تراجع عن آخر تعديل</button></div></form></div></section>
-<section class="view" id="v-reports" hidden><div class="top"><h1>التقارير</h1><p>اختر موقعاً لإنشاء تقريره، ثم أرسله أو اطبعه.</p></div><div class="in"><a class="btn go" style="width:100%;margin-bottom:16px" href="#report-all">تقرير المراقبة الأسبوعي</a><a class="btn" style="width:100%;margin-bottom:16px" href="#report-atlas">تقرير كل المواقع الخضراء</a><input class="q" id="q2" type="search" placeholder="رقم الموقع" aria-label="ابحث عن موقع لإنشاء تقريره"><ul class="list" id="rlist"></ul></div></section>
+<section class="view" id="v-reports" hidden><div class="top"><h1>التقارير</h1><p>اختر موقعاً لإنشاء تقريره، ثم أرسله أو اطبعه.</p></div><div class="in"><a class="btn go" style="width:100%;margin-bottom:16px" href="#report-all">تقرير المراقبة الأسبوعي</a><a class="btn" style="width:100%;margin-bottom:16px" href="#report-atlas">تقرير كل المواقع الخضراء</a><a class="btn" style="width:100%;margin-bottom:16px" href="#stats">الإحصائيات</a><input class="q" id="q2" type="search" placeholder="رقم الموقع" aria-label="ابحث عن موقع لإنشاء تقريره"><ul class="list" id="rlist"></ul></div></section>
 <section class="view" id="v-report" hidden><div class="in"><div class="hd"><h2 id="rt"></h2><a class="x" id="rx" aria-label="رجوع">✕</a></div><div class="row"><button class="btn go" id="share">إرسال التقرير</button><button class="btn" id="save">حفظ كصورة</button><button class="btn" id="print">طباعة أو PDF</button></div><details id="rnote"><summary>كتابة ملاحظات في التقرير</summary><textarea id="rn" rows="5" maxlength="3000" aria-label="ملاحظات الموظف" placeholder="اكتب ما تريد: ملاحظات، توصيات، رقم كتاب رسمي."></textarea><button class="btn go" id="rnb">إضافة إلى التقرير</button></details><p class="mute" id="rs" role="status"></p><div id="paper" hidden></div></div></section>
 <nav id="nav" aria-label="أقسام التطبيق">
 <a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>الرئيسية</a>
 <a href="#map"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg>الخريطة</a>
 <a href="#parks"><svg viewBox="0 0 24 24"><path d="M12 21v-6M12 15a6 6 0 100-12 6 6 0 000 12zM8 21h8"/></svg>المواقع</a>
 <a href="#reports"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3"/></svg>التقارير</a><a href="#edits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 3L8 19l-4 1zM14.500 6l3.500 3.500"/></svg>التعديل</a></nav>
-<dialog id="sheet" aria-labelledby="sht"><div class="hd"><h2 id="sht"></h2><button class="x" data-shx aria-label="إغلاق">✕</button></div><p class="mute">الموظف يضغط الرابط فيفتح الموقع على صورة فضائية في موبايله.</p><a class="btn wa" id="shw" target="_blank" rel="noopener">واتساب</a><button class="btn" id="sho">ماسنجر وتطبيقات أخرى</button><button class="btn" id="shc">نسخ الرابط</button></dialog>
+<dialog id="sheet" aria-labelledby="sht"><div class="hd"><h2 id="sht"></h2><button class="x" data-shx aria-label="إغلاق">✕</button></div><p class="mute">الموظف يضغط الرابط فيفتح الموقع على صورة فضائية في موبايله.</p><a class="btn wa" id="shw" target="_blank" rel="noopener">واتساب</a><button class="btn" id="sho">ماسنجر وتطبيقات أخرى</button><button class="btn" id="shc">نسخ رابط Google</button><button class="btn" id="sha">نسخ رابط الموقع في البرنامج</button></dialog>
 <div id="toast" role="status" hidden></div>
 <div id="gate" hidden><form id="gform"><div class="lg"><img data-lg="uni" alt="شعار الجامعة التقنية الشمالية"><img data-lg="col" alt="شعار الكلية التقنية الهندسية كركوك"><img data-lg="dep" alt="شعار قسم هندسة تقنيات المساحة"></div><h2>مراقب الخضراء</h2><p>اكتب كلمة المرور مرة واحدة على هذا الجهاز.</p><label for="pw">كلمة المرور</label><input id="pw" type="password" autocomplete="current-password" required><button id="gbtn">دخول</button><p id="gerr" role="alert"></p><p id="by">طلبة ماجستير الجيوماتكس، قسم هندسة تقنيات المساحة. جزء من بحث ماجستير جيوماتكس للطالب أيوب عبد الواحد محمود، بإشراف د. مصطفى رضا مزعل وأ.د. بيسواجيت برادهان.</p></form></div>
 <script>
@@ -123,7 +135,21 @@ function utm(la,lo){const R=Math.PI/180,a=6378137,f=1/298.257223563,e=f*(2-f),g=
   M=a*((1-e/4-3*e*e/64-5*e**3/256)*p-(3*e/8+3*e*e/32+45*e**3/1024)*Math.sin(2*p)+(15*e*e/256+45*e**3/1024)*Math.sin(4*p)-35*e**3/3072*Math.sin(6*p));
   return[.9996*N*(A+(1-T+C)*A**3/6+(5-18*T+T*T+72*C-58*g)*A**5/120)+500000,.9996*(M+N*Math.tan(p)*(A*A/2+(5-T+9*C+4*C*C)*A**4/24+(61-58*T+T*T+600*C-330*g)*A**6/720))]}
 const utmS=p=>{const u=ctr(p).u;return`E ${u[0].toFixed(0)} m, N ${u[1].toFixed(0)} m`},utmL=p=>ctr(p).t?'مركز الموقع (UTM 38N)':'نقطة داخل الموقع (UTM 38N)';
-const facts=p=>[['المساحة',`${dn(p)} دونم (${Number(p.area_m2).toLocaleString('en')} م²)`],[utmL(p),utmS(p)],...(p.near==null||p.kind.startsWith('impl')?[]:[['أقرب موقع منفّذ',far(p.near)]]),...(p.facts||[])];
+const APP='https://ayoob-geomatics.github.io/kirkuk-green-monitor/',POP=1249197;
+const YN=['','لا','نعم','غير معروف'],LQ=[['off','أرض مطفأة'],['enc','تجاوز أو استيلاء'],['other','عائدة لجهة أخرى']];
+const fact=(p,k)=>(p.facts||[]).find(f=>f[0]===k)?.[1]||'';
+const legalOn=p=>!p.kind.startsWith('impl');
+function legal(p){
+  const e=p.en?.legal,has=e&&Object.values(e).some(Boolean),o=has?{...e}:{off:'',enc:'',other:'',owner:'',type:'',plot:''};
+  o.src=has?'emp':'thesis';if(!o.owner)o.owner=fact(p,'المالك في السجلات');
+  if(!o.other&&o.owner)o.other=/وزارة|هيئة|شركة|جامعة|مديرية/.test(o.owner)&&!/بلدية/.test(o.owner)?'نعم':/بلدية/.test(o.owner)?'لا':'';
+  if(!o.enc&&p.kind.endsWith('enc'))o.enc='نعم';
+  const yes=LQ.filter(([k])=>o[k]==='نعم'),unk=LQ.filter(([k])=>o[k]!=='لا'&&o[k]!=='نعم');
+  o.v=yes.length?'bad':unk.length?'unk':'ok';
+  o.say=yes.length?`يوجد مانع يحتاج معالجة: ${yes.map(x=>x[1]).join('، ')}.`:unk.length?`يحتاج تأكيداً من السجلات: ${unk.map(x=>x[1]).join('، ')}.`:'لا يوجد مانع قانوني حسب المعلومات المسجلة.';
+  return o}
+const gNow=p=>p.green_share==null?null:p.green_share*p.area_m2;
+const facts=p=>[['المساحة',`${dn(p)} دونم (${Number(p.area_m2).toLocaleString('en')} م²)`],[utmL(p),utmS(p)],...(p.near==null||p.kind.startsWith('impl')?[]:[['أقرب موقع منفّذ',far(p.near)]]),...(p.facts||[]),...(legalOn(p)?[['الوضع القانوني',legal(p).say]]:[])];
 const MON=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
 const day=(s,y)=>{const[a,b,c]=s.split('-').map(Number);return `${c} ${MON[b-1]}${y?' '+a:''}`},dt=u=>`${u.getDate()} ${MON[u.getMonth()]} ${u.getFullYear()}`;
 const plus=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
@@ -158,11 +184,12 @@ function homeView(){
   $('kn').textContent=`${D.all.length} موقعاً. اضغط على الصنف لعرضه على الخريطة.${chg()?` تغيّر صنف ${chg()} منها بعد الرسالة.`:''}`;$('kinds').innerHTML=KK.filter(k=>c2(k).length).map(k=>`<a href="#map" data-kind="${k}"><i class="${k.endsWith('enc')?'enc':''}" style="background:var(--${k});color:var(--${k})"></i><span>${KIND[k]}</span><b>${c2(k).length}</b><small>${don(c2(k))} دونم</small></a>`).join('');
 }
 const none='<li class="mute" style="padding:18px 4px">لا يوجد موقع مطابق. امسح البحث أو اختر «الكل».</li>';
-function list(){$('list').innerHTML=items().filter(p=>match(p)&&find(p,qv('q'))).map(p=>row(p)).join('')||none}
+const shown=()=>{const q=qv('q');return parseQ(q)?.pt?items():items().filter(p=>match(p)&&find(p,q))};
+function list(){const q=qv('q'),r=parseQ(q);if(r?.pt){$('ln').textContent='';$('list').innerHTML=`<li><button class="btn go" style="width:100%;margin:10px 0" data-qgo="${esc(q)}">ابحث عن هذه الإحداثيات على الخريطة</button></li>`;return}const a=shown();$('ln').textContent=`${a.length} موقعاً في القائمة. التصدير يأخذ هذه القائمة فقط.`;$('list').innerHTML=a.map(p=>row(p)).join('')||none}
 function rlist(){$('rlist').innerHTML=D.all.filter(p=>find(p,qv('q2'))).map(p=>row(p,'report',true)).join('')||none}
 function draw(){
-  g.innerHTML=[...items()].reverse().sort((a,b)=>(a.park_id===sel)-(b.park_id===sel)).filter(p=>geo[p.park_id]).map(p=>{const c=colr(p),s=p.park_id===sel,dd=mode==='all'&&p.kind.endsWith('enc')?'d':'',e=geo[p.park_id];
-    return `<g data-id="${p.park_id}" class="${s?'s':''}" opacity="${match(p)||s?1:.13}"><path class="cs" d="${e.d}"/><text x="${e.x}" y="${e.y}">${num(p)}</text><path class="${dd}" d="${e.d}" fill="${c}" fill-opacity=".55" stroke="${s?'var(--ink)':c}"/><circle cx="${e.x}" cy="${e.y}" fill="${c}" stroke="${s?'var(--ink)':'#fff'}" stroke-width="${s?3:1.500}" vector-effect="non-scaling-stroke"/></g>`}).join('');view();
+  g.innerHTML=[...items()].reverse().sort((a,b)=>(a.park_id===sel)-(b.park_id===sel)).filter(p=>geo[p.park_id]&&(match(p)||p.park_id===sel)).map(p=>{const c=colr(p),s=p.park_id===sel,dd=mode==='all'&&p.kind.endsWith('enc')?'d':'',e=geo[p.park_id];
+    return `<g data-id="${p.park_id}" class="${s?'s':''}" ><path class="cs" d="${e.d}"/><text x="${e.x}" y="${e.y}">${num(p)}</text><path class="${dd}" d="${e.d}" fill="${c}" fill-opacity=".55" stroke="${s?'var(--ink)':c}"/><circle cx="${e.x}" cy="${e.y}" fill="${c}" stroke="${s?'var(--ink)':'#fff'}" stroke-width="${s?3:1.500}" vector-effect="non-scaling-stroke"/></g>`}).join('');view();
 }
 let tt,base='osm',me=null;try{base=localStorage.getItem('kgm-base')??'osm'}catch{}
 const BASE={osm:{u:k=>`https://tile.openstreetmap.org/${k}.png`,z:19,t:'© OpenStreetMap',h:'https://www.openstreetmap.org/copyright'},sat:{u:k=>{const[z,x,y]=k.split('/');return`https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`},z:18,t:'Powered by Esri | Esri, Maxar, Earthstar Geographics',h:'https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9'}};
@@ -170,7 +197,8 @@ function setBase(b){base=BASE[b]?b:'';try{localStorage.setItem('kgm-base',base)}
 const seen=new Map();
 function view(){
   const w=map.clientWidth,h=map.clientHeight;if(!w)return;
-  g.setAttribute('transform',`translate(${w/2-v.x*v.s} ${h/2-v.y*v.s}) scale(${v.s})`);$('t').setAttribute('transform',g.getAttribute('transform'));
+  g.setAttribute('transform',`translate(${w/2-v.x*v.s} ${h/2-v.y*v.s}) scale(${v.s})`);$('t').setAttribute('transform',g.getAttribute('transform'));$('buf').setAttribute('transform',g.getAttribute('transform'));
+  if(qpt){$('qp').setAttribute('visibility','visible');$('qp').setAttribute('transform',`translate(${w/2+(qpt.x-v.x)*v.s} ${h/2+(qpt.y-v.y)*v.s})`)}else $('qp').setAttribute('visibility','hidden');mdraw();
   for(const e of g.children){const id=+e.dataset.id;const big=geo[id].size*v.s>28,tx=e.children[1];e.lastChild.setAttribute('r',big?0:(id===sel?10:mode==='all'?5:7)/v.s);tx.style.display=geo[id].size*v.s>60?'':'none';tx.style.fontSize=15/v.s+'px';tx.style.strokeWidth=3/v.s+'px';tx.setAttribute('dy',5/v.s)}
   if(me){$('me').setAttribute('visibility','visible');$('me').setAttribute('cx',w/2+(me.x-v.x)*v.s);$('me').setAttribute('cy',h/2+(me.y-v.y)*v.s)}
   clearTimeout(tt);tt=setTimeout(tiles,120);
@@ -191,6 +219,7 @@ function fit(){
 }
 function zoom(k,px=map.clientWidth/2,py=map.clientHeight/2){const s=Math.max(home*.8,Math.min(5,v.s*k)),dx=px-map.clientWidth/2,dy=py-map.clientHeight/2;v.x+=dx/v.s-dx/s;v.y+=dy/v.s-dy/s;v.s=s;view()}
 function card(){
+  if(qpt)return qcard();if(meas){$('card').hidden=true;return}
   const p=sel&&by(sel),c=$('card');c.hidden=!p;if(!p)return;
   c.innerHTML=`<div class="hd"><div><h2>${esc(name(p))}</h2><p><span class="st" style="color:${colr(p)}">${mode==='mon'?ST[p.status]:KIND[p.kind]}</span>${mode==='mon'&&p.low_cover===true?'، غطاء ضعيف':''}</p></div><button class="x" data-close aria-label="إغلاق">✕</button></div><p class="mute">${mon(p)?`المراقبة: ${ST[p.status]}. ${cmp(p)}`:`${dn(p)} دونم. ${p.near==null?'':`أقرب موقع منفّذ: ${far(p.near)}.`}`}</p><div class="row"><button class="btn go" data-loc="${p.park_id}">مشاركة الموقع</button><a class="btn" target="_blank" rel="noopener" href="${gmap(p)}">الطريق إليها</a><a class="btn" target="_blank" rel="noopener" href="${gsat(p)}">صورة Google</a><a class="btn" href="#park-${p.park_id}">التفاصيل</a><a class="btn" href="#visit-${p.park_id}">كشف ميداني</a></div>`;
 }
@@ -198,19 +227,33 @@ function pick(id,move){sel=id;const e=geo[id];if(e&&move){v.s=Math.max(home,Math
 const about=p=>aboutT(p).map(t=>`<p class="say">${esc(t)}</p>`).join('');
 const needH=p=>needs(p).length?`<h2 style="margin-top:22px">${p.kind==='impl_enc'?'المطلوب':'المطلوب قبل التنفيذ'}</h2><ul class="need">${needs(p).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'';
 const factH=p=>`<dl class="facts">${facts(p).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd${/^E /.test(b)?' class="num"':''}>${esc(b)}</dd></div>`).join('')}</dl>`;
+const pc=(a,b)=>b?Math.round(a/b*100)+'%':'—',dnm=m=>(m/2500).toFixed(1);
+function areasH(p){
+  const g=gNow(p),pl=p.planted_m2;
+  return `<h2 style="margin-top:18px">المساحات</h2><div class="big3"><div><b class="num">${dn(p)}</b><span>الكلية (دونم)<br><span class="num">${Number(p.area_m2).toLocaleString('en')}</span> م²</span></div>
+  <div><b class="num">${pl==null?'—':dnm(pl)}</b><span>المزروعة (دونم)<br>${pl==null?'تُحسب قريباً':pc(pl,p.area_m2)+' من الموقع'}</span></div>
+  <div><b class="num">${g==null?'—':dnm(g)}</b><span>الخضراء الآن (دونم)<br>${g==null?(mon(p)?'لا قراءة صالحة':'غير مراقب'):pc(g,p.area_m2)+' من الموقع'}</span></div></div>`}
+function yearsH(p){
+  const a=(p.years||[]).filter(r=>r[1]!=null);if(a.length<2)return'';const sp=a.map(r=>r[1]).sort((x,y)=>x-y),med=sp[sp.length>>1],hi=Math.max(...a.map(r=>r[1]),.3);
+  return `<h2 style="margin-top:22px">المقارنة مع السنوات السابقة</h2><p class="mute">قيمة الربيع (آذار إلى أيار) لكل سنة، وهو موسم ذروة النبات. الصف الأحمر: الربيع أقل من 70% من وسيط سنوات الحديقة.</p>
+  <table class="yr"><thead><tr><th>السنة</th><th>NDVI الربيع</th><th></th><th>المساحة الخضراء بالربيع</th><th>NDVI الصيف</th></tr></thead><tbody>${a.map(r=>`<tr class="${r[1]<.7*med?'lo':''}"><td><span class="num">${r[0]}</span></td><td>${n2(r[1])}</td><td style="width:28%"><div class="bar" style="width:${Math.round(r[1]/hi*100)}%"></div></td><td>${r[3]==null?'—':`<span class="num">${dnm(r[3]*p.area_m2)}</span> دونم (${pc(r[3],1)})`}</td><td>${r[4]==null?'—':n2(r[4])}</td></tr>`).join('')}</tbody></table>`}
+function legalH(p){
+  if(!legalOn(p))return'';const o=legal(p),c={ok:'✅',bad:'⚠️',unk:'⏳'}[o.v],t=v=>v==='لا'?'<span class="ok">لا</span>':v==='نعم'?'<span class="bad">نعم</span>':'<span class="unk">غير مؤكد</span>';
+  return `<div class="legal"><h2>الوضع القانوني للتنفيذ</h2><p class="v ${o.v}">${c} ${esc(o.say)}</p><dl>${LQ.map(([k,n])=>`<div><dt>${n}؟</dt><dd>${t(o[k])}</dd></div>`).join('')}<div><dt>الجهة المالكة في السجلات</dt><dd>${esc(o.owner||'غير مسجلة')}</dd></div><div><dt>جنس الأرض</dt><dd>${esc(o.type||'غير مسجل')}</dd></div><div><dt>القطعة والمقاطعة</dt><dd>${esc(o.plot||'غير مسجلة')}</dd></div></dl>
+  <p class="mute">${o.src==='emp'?`أدخلها ${by1(p.en)} في ${on(p.en)}.`:'من سجلات الباحث. يكملها الموظف من «تعديل المعلومات».'} هذه المعلومات لا تغني عن موافقات التنفيذ الرسمية.</p></div>`}
 function site(p){
   const id=p.park_id;$('detail').innerHTML=`<div class="hd"><div><h2 style="font-size:28px">${esc(name(p))}</h2><p><span class="st" style="color:var(--${p.kind})">${KIND[p.kind]}</span></p></div><button class="x" data-back aria-label="رجوع">✕</button></div>
-  ${about(p)}${p.text?`<p class="say">${esc(p.text)}</p>`:''}<div class="row"><a class="btn go" href="#report-${id}">إنشاء التقرير</a><a class="btn" href="#visit-${id}">كشف ميداني</a><a class="btn" href="#map-${id}">زوم على الخريطة</a><button class="btn" data-loc="${id}">مشاركة الموقع</button><a class="btn" href="#edit-${id}">تعديل المعلومات</a></div>
+  ${about(p)}${p.text?`<p class="say">${esc(p.text)}</p>`:''}${areasH(p)}${legalH(p)}<div class="row"><a class="btn go" href="#report-${id}">إنشاء التقرير</a><a class="btn" href="#visit-${id}">كشف ميداني</a><a class="btn" href="#map-${id}">زوم على الخريطة</a><button class="btn" data-loc="${id}">مشاركة الموقع</button><a class="btn" href="#edit-${id}">تعديل المعلومات</a></div>
   ${factH(p)}${needH(p)}<p class="mute">المصدر: قاعدة بيانات رسالة الماجستير، 2026. ${p.kind.startsWith('impl')?'يدخل الموقع في المراقبة مع التحديث الأسبوعي القادم.':'البرنامج لا يعطي إنذاراً أسبوعياً لهذا الموقع لأنه غير منفّذ.'}</p><h2 style="margin-top:22px">الكشوفات الميدانية</h2><div id="visits"></div>`;visits(id);
 }
 function park(id){
   const p=by(id);if(!mon(p))return site(p);
   $('detail').innerHTML=`<div class="hd"><div><h2 style="font-size:28px">${esc(name(p))}</h2><p><span class="st" style="color:var(--${p.status})">${ST[p.status]}</span>${p.low_cover===true?'، غطاء ضعيف':''}${p.new?' <span class="new">إنذار جديد</span>':''}</p></div><button class="x" data-back aria-label="رجوع">✕</button></div>
-  ${p.ndvi!=null&&p.ndvi_base!=null?`<div class="big"><div><b>${n2(p.ndvi)}</b><span>NDVI الآن</span></div><div><b>${n2(p.ndvi_base)}</b><span>المعتاد لهذا الموسم</span></div><div><b class="num">${dn(p)}</b><span>دونم</span></div></div>`:''}<p class="say">${cmp(p)}</p>${p.note?`<p class="say">${esc(p.note)}</p>`:''}
+  ${p.ndvi!=null&&p.ndvi_base!=null?`<div class="big"><div><b>${n2(p.ndvi)}</b><span>NDVI الآن</span></div><div><b>${n2(p.ndvi_base)}</b><span>المعتاد لهذا الموسم</span></div><div><b class="num">${dn(p)}</b><span>دونم</span></div></div>`:''}<p class="say">${cmp(p)}</p>${areasH(p)}${p.note?`<p class="say">${esc(p.note)}</p>`:''}
   <div class="row"><a class="btn go" href="#report-${id}">إنشاء التقرير</a><a class="btn" href="#visit-${id}">كشف ميداني</a><a class="btn" href="#map-${id}">زوم على الخريطة</a><button class="btn" data-loc="${id}">مشاركة الموقع</button><a class="btn" href="#edit-${id}">تعديل المعلومات</a></div>
   <div class="seg" role="group" aria-label="المؤشر"><button data-b="ndvi" aria-pressed="${band==='ndvi'}">NDVI</button><button data-b="ndre" aria-pressed="${band==='ndre'}">NDRE</button></div>
   <svg id="chart" role="img" aria-label="تغير المؤشر خلال سنة مقارنة بالمعتاد"></svg><p class="mute" id="read"></p>${band==='ndre'&&p.ndre_used===false?'<p class="mute">الحديقة صغيرة على دقة NDRE، لذلك لا يدخل هذا المؤشر في الحكم على حالتها.</p>':''}
-  <p class="mute" style="margin-top:14px">«المعتاد» هو قيمة الحديقة نفسها في الموسم نفسه من السنوات السابقة. النتيجة مؤشر يحتاج كشفاً ميدانياً، ولا يثبت السبب.</p><h2 style="margin-top:22px">عن الموقع</h2><p class="st" style="color:var(--${p.kind})">${KIND[p.kind]}</p>${about(p)}${factH(p)}${needH(p)}<h2 style="margin-top:22px">الكشوفات الميدانية</h2><div id="visits"></div>`;chart(p);visits(id);
+  <p class="mute" style="margin-top:14px">«المعتاد» هو قيمة الحديقة نفسها في الموسم نفسه من السنوات السابقة. النتيجة مؤشر يحتاج كشفاً ميدانياً، ولا يثبت السبب.</p>${yearsH(p)}<h2 style="margin-top:22px">عن الموقع</h2><p class="st" style="color:var(--${p.kind})">${KIND[p.kind]}</p>${about(p)}${factH(p)}${needH(p)}<h2 style="margin-top:22px">الكشوفات الميدانية</h2><div id="visits"></div>`;chart(p);visits(id);
 }
 const plot=(p,i,W,H,L,R,T,B)=>{const a=p.series.filter(s=>s[i]!=null),t=s=>Date.parse(s[0]);if(a.length<2)return null;const t0=t(a[0]),t1=t(a[a.length-1]),hi=Math.max(.2,...a.flatMap(s=>[s[i],s[i+1]??0]))*1.08;return{a,hi,x:s=>L+(t(s)-t0)/(t1-t0)*(W-L-R),y:z=>T+(1-Math.max(0,z)/hi)*(H-T-B)}};
 const months=(P,gap,end)=>{const o=[];let lm=-1,px=-999;for(const s of P.a){const m=+s[0].slice(5,7)-1;if(m!==lm){lm=m;if(P.x(s)-px>gap&&P.x(s)<end){px=P.x(s);o.push([px,MON[m]])}}}return o};
@@ -327,11 +370,12 @@ $('rnb').onclick=async()=>{const id=location.hash.slice(8),t=$('rn').value.trim(
 
 /* مشاركة الموقع */
 let shp=null;
-const shText=p=>`${name(p)} – كركوك\nالصنف: ${KIND[p.kind]}${mon(p)?`\nالمراقبة: ${ST[p.status]}${p.low_cover===true?'، غطاء ضعيف':''}`:''}\nالمساحة: ${dn(p)} دونم\nUTM 38N: ${utmS(p)}\nالمطلوب: كشف ميداني\nالموقع:\n${gsat(p)}`;
+const shText=p=>`${name(p)} – كركوك\nالصنف: ${KIND[p.kind]}${mon(p)?`\nالمراقبة: ${ST[p.status]}${p.low_cover===true?'، غطاء ضعيف':''}`:''}\nالمساحة: ${dn(p)} دونم\nUTM 38N: ${utmS(p)}\nالمطلوب: كشف ميداني\nالموقع:\n${gsat(p)}\nفي البرنامج:\n${APP}#park-${p.park_id}`;
 function shareLoc(p){shp=p;$('sht').textContent=`مشاركة موقع ${name(p)}`;$('shw').href='https://wa.me/?text='+encodeURIComponent(shText(p));$('sho').hidden=!navigator.share;$('sheet').showModal()}
 $('shw').addEventListener('click',()=>$('sheet').close());
 $('sho').onclick=async()=>{try{await navigator.share({text:shText(shp)});$('sheet').close()}catch(e){if(e.name!=='AbortError')toast('تعذر فتح التطبيقات. استخدم «نسخ الرابط».')}};
 $('shc').onclick=async()=>{try{await navigator.clipboard.writeText(gsat(shp));toast('نُسخ الرابط. الصقه في أي محادثة.')}catch{toast('تعذر النسخ.')}$('sheet').close()};
+$('sha').onclick=async()=>{try{await navigator.clipboard.writeText(`${APP}#park-${shp.park_id}`);toast('نُسخ رابط البرنامج. يفتح صفحة الموقع بعد كلمة المرور.')}catch{toast('تعذر النسخ.')}$('sheet').close()};
 $('sheet').onclick=e=>{if(e.target===$('sheet')||e.target.closest('[data-shx]'))$('sheet').close()};
 /* الكشف الميداني: يُحفظ في هذا الجهاز */
 const vdb=(m,f)=>new Promise((y,n)=>{const r=indexedDB.open('kgm-visits',1);r.onupgradeneeded=()=>r.result.createObjectStore('v',{keyPath:'id'});r.onerror=()=>n(r.error);r.onsuccess=()=>{const d=r.result,t=d.transaction('v',m),q=f(t.objectStore('v'));t.oncomplete=()=>{d.close();y(q.result)};t.onerror=t.onabort=()=>{d.close();n(t.error)}}});
@@ -361,8 +405,8 @@ function route(){
   if(!D)return;const h=location.hash.slice(1)||'home',m=/^(park|report|map|visit|edit)-(\d+|all|atlas)$/.exec(h),id=m&&(isNaN(m[2])?m[2]:+m[2]);let w=m?m[1]:h;
   if(m&&typeof id==='number'&&!by(id)||m&&w!=='report'&&typeof id!=='number'||!$('v-'+w))w='home';
   document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+w);
-  const tab={park:'parks',visit:'parks',report:'reports',edit:'edits'}[w]||w;document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  scrollTo(0,0);if(w==='map'){if(!fitted)fit();if(m){if(mode==='mon'&&!mon(by(id)))setMode('all');pick(id,true)}else{draw();card()}}if(w==='visit')visitForm(id);if(w==='edit')editForm(id);if(w==='edits'){logs();pull()}if(w==='parks')list();if(w==='park')park(id);if(w==='report')report(id);if(w==='reports')rlist();
+  const tab={park:'parks',visit:'parks',report:'reports',edit:'edits',stats:'home'}[w]||w;document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  scrollTo(0,0);if(w==='map'){if(!fitted)fit();if(m){if(mode==='mon'&&!mon(by(id)))setMode('all');pick(id,true)}else{draw();card()}}if(w==='visit')visitForm(id);if(w==='edit')editForm(id);if(w==='edits'){logs();pull()}if(w==='parks')list();if(w==='park')park(id);if(w==='report')report(id);if(w==='reports')rlist();if(w==='stats')stats();
 }
 addEventListener('hashchange',route);
 document.onclick=e=>{
@@ -372,7 +416,8 @@ document.onclick=e=>{
   else if(t('#alerts')){setMode('mon')}
   else if(b=t('[data-f]')){filter=b.dataset.f;chips();list();draw()}
   else if(b=t('[data-k]')){setMode('mon');filter=b.dataset.k;chips()}
-  else if(t('[data-close]')){sel=null;draw();card()}
+  else if(t('[data-close]')){sel=null;qpt=null;draw();card();view()}
+  else if(b=t('[data-qgo]')){$('mq').value=b.dataset.qgo;location.hash='map';setTimeout(()=>doQ($('mq').value),60)}
   else if(t('[data-back]')){history.length>1?history.back():location.hash='parks'}
   else if(b=t('[data-b]')){band=b.dataset.b;park(+location.hash.split('-')[1])}
   else if(b=t('[data-loc]'))shareLoc(by(+b.dataset.loc));
@@ -390,8 +435,82 @@ addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;cons
   if(pt.size===1){const dx=e.clientX-o.clientX,dy=e.clientY-o.clientY;moved+=Math.hypot(dx,dy);v.x-=dx/v.s;v.y-=dy/v.s;view()}
   else{const k=[...pt.values()].find(z=>z.pointerId!==e.pointerId),a=Math.hypot(o.clientX-k.clientX,o.clientY-k.clientY),b=Math.hypot(e.clientX-k.clientX,e.clientY-k.clientY);moved+=9;if(a>8)zoom(b/a,(e.clientX+k.clientX)/2-r.left,(e.clientY+k.clientY)/2-r.top)}pt.set(e.pointerId,e)});
 addEventListener('pointercancel',e=>pt.delete(e.pointerId));
-addEventListener('pointerup',e=>{if(!pt.delete(e.pointerId)||moved>7)return;const r=map.getBoundingClientRect(),mx=(e.clientX-r.left-r.width/2)/v.s+v.x,my=(e.clientY-r.top-r.height/2)/v.s+v.y,hit=e.target.closest?.('#g [data-id]');let id=hit&&+hit.dataset.id;
+addEventListener('pointerup',e=>{if(!pt.delete(e.pointerId)||moved>7)return;const r=map.getBoundingClientRect(),mx=(e.clientX-r.left-r.width/2)/v.s+v.x,my=(e.clientY-r.top-r.height/2)/v.s+v.y,hit=e.target.closest?.('#g [data-id]');if(meas){meas.push([mx,my]);mbox();view();return}let id=hit&&+hit.dataset.id;
   if(!id){let b=26/v.s;for(const p of items()){const z=geo[p.park_id];if(!z||!match(p))continue;const d=Math.hypot(z.x-mx,z.y-my);if(d<b){b=d;id=p.park_id}}}if(id)pick(id)});
+
+/* البحث بالرقم أو بالإحداثيات */
+let qpt=null;
+function ll(E,N){const a=6378137,f=1/298.257223563,e2=f*(2-f),k0=.9996,ep=e2/(1-e2),x=E-500000,mu=N/k0/(a*(1-e2/4-3*e2*e2/64-5*e2**3/256)),e1=(1-Math.sqrt(1-e2))/(1+Math.sqrt(1-e2)),
+  p1=mu+(3*e1/2-27*e1**3/32)*Math.sin(2*mu)+(21*e1*e1/16-55*e1**4/32)*Math.sin(4*mu)+151*e1**3/96*Math.sin(6*mu)+1097*e1**4/512*Math.sin(8*mu),
+  s=Math.sin(p1),c=Math.cos(p1),t=Math.tan(p1),N1=a/Math.sqrt(1-e2*s*s),T1=t*t,C1=ep*c*c,R1=a*(1-e2)/(1-e2*s*s)**1.5,D=x/(N1*k0);
+  return[(p1-N1*t/R1*(D*D/2-(5+3*T1+10*C1-4*C1*C1-9*ep)*D**4/24+(61+90*T1+298*C1+45*T1*T1-252*ep-3*C1*C1)*D**6/720))*180/Math.PI,45+(D-(1+2*T1+C1)*D**3/6+(5-2*C1+28*T1-3*C1*C1+8*ep+24*T1*T1)*D**5/120)/c*180/Math.PI]}
+function parseQ(t){
+  t=String(t||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/٫/g,'.').replace(/[،؛]/g,',').trim();if(!t)return null;
+  let m=/^(م)?\s*(\d{1,4})$/.exec(t);if(m){const id=(m[1]?1000:0)+ +m[2];return{id}}
+  const z=t.replace(/^\s*38\s*[A-Za-z]?\s+/,''),n=(z.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+  let la,lo;
+  if(/[°'"′″]/.test(t)||n.length===6){const g=n.length===6?[n.slice(0,3),n.slice(3)]:t.split(/[NSEWشقجغ,]|\s{2,}/i).map(q=>(q.match(/\d+(?:\.\d+)?/g)||[]).map(Number)).filter(q=>q.length);if(g.length<2&&n.length===4)g.splice(0,9,n.slice(0,2),n.slice(2));if(g.length<2)return null;const d=q=>q[0]+(q[1]||0)/60+(q[2]||0)/3600;la=d(g[0]);lo=d(g[1])}
+  else if(n.length===2&&n.every(x=>x<180)){[la,lo]=n;if(la>lo)[la,lo]=[lo,la];if(!(la>30&&la<40&&lo>40&&lo<50))return null}
+  else if(n.length===2&&n.every(x=>x>1e5)){let[E,N]=n;if(E>N)[E,N]=[N,E];if(!(E>1e5&&E<9e5&&N>3e6&&N<4.5e6))return null;[la,lo]=ll(E,N)}
+  else return null;
+  if(la>lo)[la,lo]=[lo,la];return{pt:{la,lo,x:X(lo),y:Y(la)}}}
+const inPoly=(r,lo,la)=>{let t=false;for(let i=0,j=r.length-1;i<r.length;j=i++)if((r[i][1]>la)!==(r[j][1]>la)&&lo<(r[j][0]-r[i][0])*(la-r[i][1])/(r[j][1]-r[i][1])+r[i][0])t=!t;return t};
+const dSeg=(px,py,ax,ay,bx,by)=>{const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy,u=l?Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/l)):0;return Math.hypot(px-ax-u*dx,py-ay-u*dy)};
+const dPoly=(p,x,y)=>{const r=p.ring;let m=1e12;for(let i=0;i<r.length-1;i++)m=Math.min(m,dSeg(x,y,X(r[i][0]),Y(r[i][1]),X(r[i+1][0]),Y(r[i+1][1])));return m};
+function doQ(t){
+  const r=parseQ(t);if(!r){toast('اكتب رقم موقع مثل 270 أو م5، أو إحداثيات مثل 35.4672, 44.3921 أو UTM مثل 435123 3924567.');return}
+  if(r.id){if(!by(r.id)){toast('لا يوجد موقع بهذا الرقم.');return}qpt=null;if(mode==='mon'&&!mon(by(r.id)))setMode('all');filter='all';chips();pick(r.id,true);$('mq').blur();return}
+  const q=r.pt;if(Math.hypot(q.x,q.y)>30000){toast('هذه النقطة خارج كركوك. تأكد من الإحداثيات.');return}
+  const inside=D.all.filter(p=>inPoly(p.ring,q.lo,q.la)),near=inside.length?null:D.all.reduce((b,p)=>{const d=dPoly(p,q.x,q.y);return d<b.d?{p,d}:b},{d:1e12});
+  qpt={...q,in:inside.map(p=>p.park_id),near:near&&{id:near.p.park_id,d:near.d}};sel=inside[0]?.park_id??near.p.park_id;filter='all';if(mode==='mon'&&!mon(by(sel)))setMode('all');chips();
+  v={x:q.x,y:q.y+60/Math.max(v.s,.3),s:Math.max(v.s,.3)};draw();card();$('mq').blur();
+}
+function qcard(){
+  const q=qpt,c=$('card'),u=utm(q.la,q.lo),lk=(p,t)=>`<a class="btn" href="#park-${p.park_id}">${t}</a>`;c.hidden=false;
+  const body=q.in.length?`<p><b>النقطة داخل ${q.in.map(i=>esc(name(by(i)))).join(' و')}</b> (${KIND[by(q.in[0]).kind]}).</p>`:`<p><b>النقطة خارج كل المواقع.</b> أقرب موقع: ${esc(name(by(q.near.id)))} (${KIND[by(q.near.id).kind]}) على بعد <span class="num">${far(q.near.d)}</span>.</p>`;
+  c.innerHTML=`<div class="hd"><div><h2>نتيجة البحث</h2><p class="mute"><span class="num">${q.la.toFixed(6)}, ${q.lo.toFixed(6)}</span><br><span class="num">UTM 38N: E ${u[0].toFixed(0)}, N ${u[1].toFixed(0)}</span></p></div><button class="x" data-close aria-label="إغلاق">✕</button></div>${body}<div class="row">${lk(by(q.in[0]??q.near.id),'تفاصيل الموقع')}<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${q.la},${q.lo}&t=k&z=18">النقطة في Google</a></div>`;
+}
+$('msf').onsubmit=e=>{e.preventDefault();doQ($('mq').value)};
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=parseQ(qv('q'));if(r?.pt){$('mq').value=qv('q');location.hash='map';setTimeout(()=>doQ($('mq').value),60)}else if(r?.id&&by(r.id))location.hash='park-'+r.id}});
+
+/* دائرة خدمة 300 م حول المواقع المنفّذة */
+let bufOn=false;
+function buf(){const b=$('buf');b.toggleAttribute('hidden',!bufOn);$('bufb').setAttribute('aria-pressed',bufOn);if(!bufOn){b.innerHTML='';return}
+  b.innerHTML=D.all.filter(p=>p.kind.startsWith('impl')&&geo[p.park_id]).map(p=>`<path d="${geo[p.park_id].d}" fill="#1b7a2e" stroke="#1b7a2e"/>`).join('');view();
+  toast('المنطقة الخضراء الفاتحة: 300 م من حافة كل موقع منفّذ. خارجها مناطق بعيدة عن الحدائق.')}
+$('bufb').onclick=()=>{bufOn=!bufOn;buf()};
+
+/* أداة القياس */
+let meas=null;
+const mlen=a=>a.slice(1).reduce((t,p,i)=>t+Math.hypot(p[0]-a[i][0],p[1]-a[i][1]),0),marea=a=>a.length<3?0:Math.abs(a.reduce((t,p,i)=>{const q=a[(i+1)%a.length];return t+p[0]*q[1]-q[0]*p[1]},0))/2;
+const fm=m=>m<1000?`${Math.round(m)} م`:`${(m/1000).toFixed(2)} كم`;
+function mbox(){const b=$('mbox');b.hidden=!meas;$('mea').setAttribute('aria-pressed',!!meas);if(!meas)return;const a=marea(meas);
+  b.innerHTML=`<b>القياس</b><p>${meas.length?`الطول: <span class="num">${fm(mlen(meas))}</span>${a?` · المساحة: <span class="num">${Math.round(a).toLocaleString('en')} م²</span> (<span class="num">${(a/2500).toFixed(2)}</span> دونم)`:''}`:'اضغط على الخريطة لوضع النقاط. ثلاث نقاط أو أكثر تعطي المساحة.'}</p><div class="row"><button class="btn" data-mu>تراجع نقطة</button><button class="btn" data-mc>مسح</button><button class="btn go" data-mx>إنهاء</button></div>`}
+function mdraw(){const m=$('mg');if(!meas||!meas.length){m.innerHTML='';return}const w=map.clientWidth,h=map.clientHeight,P=meas.map(p=>[w/2+(p[0]-v.x)*v.s,h/2+(p[1]-v.y)*v.s]);
+  m.innerHTML=(P.length>2?`<path d="M${P.map(p=>p.join(' ')).join('L')}Z" fill="#ffd400" fill-opacity=".25" stroke="none"/>`:'')+`<path d="M${P.map(p=>p.join(' ')).join('L')}" fill="none" stroke="#111" stroke-width="5"/><path d="M${P.map(p=>p.join(' ')).join('L')}" fill="none" stroke="#ffd400" stroke-width="3"/>`+P.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#ffd400" stroke="#111" stroke-width="2"/>`).join('')}
+$('mea').onclick=()=>{meas=meas?null:[];if(meas){sel=null;qpt=null;draw()}mbox();card();view()};
+$('mbox').onclick=e=>{const t=s=>e.target.closest(s);if(t('[data-mu]'))meas.pop();else if(t('[data-mc]'))meas=[];else if(t('[data-mx]'))meas=null;mbox();card();view()};
+
+/* التصدير */
+function dl(name,type,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+const xrow=p=>{const u=ctr(p).u,L=legalOn(p)?legal(p):null,g=gNow(p);return[num(p),p.name||'',KIND[p.kind],mon(p)?ST[p.status]:'',p.low_cover===true?'نعم':'',Math.round(p.area_m2),dn(p),p.planted_m2==null?'':Math.round(p.planted_m2),g==null?'':Math.round(g),p.ndvi==null?'':f2(p.ndvi),p.ndvi_base==null?'':f2(p.ndvi_base),(+p.lat).toFixed(6),(+p.lon).toFixed(6),u[0].toFixed(0),u[1].toFixed(0),L?L.say:'',L?.owner||'']};
+$('xcsv').onclick=()=>{const h=['الرقم','الاسم','الصنف','المراقبة','غطاء ضعيف','المساحة م2','المساحة دونم','المزروعة م2','الخضراء الآن م2','NDVI الآن','المعتاد','خط العرض','خط الطول','UTM E','UTM N','الوضع القانوني','الجهة المالكة'],c=v=>/[",\n]/.test(v=String(v))?`"${v.replace(/"/g,'""')}"`:v;
+  dl(`kirkuk-sites-${D.week}.csv`,'text/csv;charset=utf-8','\ufeff'+[h,...shown().map(xrow)].map(r=>r.map(c).join(',')).join('\r\n'));toast('حُفظ الملف. افتحه بـ Excel.')};
+$('xkml').onclick=()=>{const x=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]),col={impl:'ff367d2d',impl_enc:'ff006ab0',unimpl:'ff6e6156',unimpl_enc:'ff5716b0',prop:'ffc15f1b'};
+  const pm=shown().map(p=>`<Placemark><name>${x(num(p))}</name><description>${x([name(p),KIND[p.kind],mon(p)?'المراقبة: '+ST[p.status]:'',dn(p)+' دونم',legalOn(p)?legal(p).say:''].filter(Boolean).join(' | '))}</description><Style><LineStyle><color>${col[p.kind]}</color><width>2</width></LineStyle><PolyStyle><color>66${col[p.kind].slice(2)}</color></PolyStyle></Style><Polygon><outerBoundaryIs><LinearRing><coordinates>${p.ring.map(c=>c[0]+','+c[1]+',0').join(' ')}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`).join('');
+  dl(`kirkuk-sites-${D.week}.kml`,'application/vnd.google-earth.kml+xml',`<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>مراقب الخضراء – كركوك</name>${pm}</Document></kml>`);toast('حُفظ ملف KML. افتحه بـ Google Earth.')};
+
+/* الإحصائيات */
+function stats(){
+  const k=q=>D.all.filter(p=>p.kind===q),A=a=>a.reduce((t,p)=>t+p.area_m2,0),base=A(D.all.filter(p=>p.park_id<1000)),impl=A(D.all.filter(p=>p.kind.startsWith('impl'))),all323=base,props=A(D.all.filter(p=>p.park_id>1000)),n=s=>D.parks.filter(p=>match(p,s)).length;
+  const mp=D.parks.filter(p=>p.green_share!=null),gA=mp.reduce((t,p)=>t+gNow(p),0),mA=A(mp),pl=D.parks.filter(p=>p.planted_m2!=null);
+  const ys=[...new Set(D.parks.flatMap(p=>(p.years||[]).map(r=>r[0])))].sort(),yv=ys.map(y=>{let c=0,a=0;for(const p of D.parks){const z=(p.years||[]).find(z=>z[0]===y);if(z&&z[3]!=null){c++;a+=z[3]*p.area_m2}}return[y,c,a]}),ym=Math.max(1,...yv.map(r=>r[2]));
+  $('stats').innerHTML=`<h2>المواقع حسب الصنف</h2><table class="st2"><thead><tr><th>الصنف</th><th>العدد</th><th>دونم</th><th>من مساحة الـ323</th></tr></thead><tbody>${KK.filter(q=>k(q).length).map(q=>`<tr><td><i class="ks${q.endsWith('enc')?' enc':''}" style="display:inline-block;vertical-align:middle;margin-inline-end:8px;background:var(--${q});color:var(--${q})"></i>${KIND[q]}</td><td><span class="num">${k(q).length}</span></td><td><span class="num">${don(k(q))}</span></td><td><span class="num">${q==='prop'?'—':(A(k(q))/base*100).toFixed(1)+'%'}</span></td></tr>`).join('')}<tr><td><b>المجموع</b></td><td><span class="num"><b>${D.all.length}</b></span></td><td><span class="num"><b>${don(D.all)}</b></span></td><td></td></tr></tbody></table>
+  <h2>نصيب الفرد من مساحة المواقع</h2><table class="st2"><tbody><tr><td>المواقع المنفّذة الآن (${D.all.filter(p=>p.kind.startsWith('impl')).length})</td><td><span class="num">${(impl/POP).toFixed(2)} م²</span></td></tr><tr><td>إذا نُفّذت المواقع الـ323 كلها</td><td><span class="num">${(all323/POP).toFixed(2)} م²</span></td></tr><tr><td>الـ323 مع المقترحات الـ11</td><td><span class="num">${((all323+props)/POP).toFixed(2)} م²</span></td></tr></tbody></table><p class="mute">على سكان تعداد 2024 (${POP.toLocaleString('en')}). المساحة إجمالي مساحة الموقع، وليست مساحة النبات. الأرقام تتغير مع تعديلات الموظفين على الأصناف.</p>
+  <h2 style="margin-top:22px">المراقبة الأسبوعية</h2><table class="st2"><tbody>${[['حدائق مراقبة',D.parks.length],...['declining','watch','converted','stable','no_data'].filter(s=>n(s)).map(s=>[ST[s],n(s)]),['غطاء ضعيف',n('low')]].map(([a,b])=>`<tr><td>${a}</td><td><span class="num">${b}</span></td></tr>`).join('')}
+  <tr><td>المساحة الخضراء الآن (NDVI 0.20 فأكثر)</td><td><span class="num">${dnm(gA)} دونم من ${dnm(mA)} (${pc(gA,mA)})</span></td></tr>${pl.length?`<tr><td>المساحة المزروعة</td><td><span class="num">${dnm(A(pl.map(p=>({area_m2:p.planted_m2}))))} دونم</span></td></tr>`:''}</tbody></table>
+  ${yv.length>1?`<h2 style="margin-top:22px">المساحة الخضراء في الربيع لكل سنة</h2><p class="mute">مجموع المساحة الخضراء في ربيع كل سنة للحدائق المراقبة التي لها قراءات.</p><table class="yr"><tbody>${yv.map(([y,c,a])=>`<tr><td><span class="num">${y}</span></td><td style="width:50%"><div class="bar" style="width:${Math.round(a/ym*100)}%"></div></td><td><span class="num">${dnm(a)}</span> دونم</td><td class="mute">${c} حديقة</td></tr>`).join('')}</tbody></table>`:''}
+  <p class="mute" style="margin-top:18px">آخر تحديث: ${dt(new Date(D.generated_at))}.</p>`}
 
 const te=new TextEncoder(),idb=(m,f)=>new Promise((y,n)=>{const r=indexedDB.open('kgm',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>n(r.error);r.onsuccess=()=>{const q=f(r.result.transaction('k',m).objectStore('k'));q.onsuccess=()=>y(q.result);q.onerror=()=>n(q.error)}});
 const derive=async p=>crypto.subtle.deriveKey({name:'PBKDF2',salt:te.encode('kirkuk-green-monitor:v1'),iterations:600000,hash:'SHA-256'},await crypto.subtle.importKey('raw',te.encode(p),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);
@@ -402,7 +521,7 @@ function use(d){
   const first=!D;D=d;last=Date.now();geo={};
   D.base=[...D.parks,...(D.sites||[])];D.base.forEach(p=>{p.kind0=p.kind||='impl';p.name0=p.name||''});overlay();
   for(const p of D.all){const r=p.ring.map(c=>[X(c[0]),Y(c[1])]),xs=r.map(c=>c[0]),ys=r.map(c=>c[1]),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),e=Math.max(...ys);geo[p.park_id]={d:'M'+r.map(z=>z.map(n=>n.toFixed(1)).join(' ')).join('L')+'Z',x:(a+b)/2,y:(c+e)/2,size:Math.max(b-a,e-c)}}
-  homeView();chips();if(first){route();idb('readonly',o=>o.get('edits')).then(o=>{if(o){setEdits(o);repaint()}}).catch(()=>{}).finally(pull)}else{if(!/^#(report|edit|visit)-/.test(location.hash))route();pull()}
+  homeView();chips();if(bufOn)buf();if(first){route();idb('readonly',o=>o.get('edits')).then(o=>{if(o){setEdits(o);repaint()}}).catch(()=>{}).finally(pull)}else{if(!/^#(report|edit|visit)-/.test(location.hash))route();pull()}
   const k=d.parks.filter(p=>p.new).length;k?navigator.setAppBadge?.(k).catch(()=>{}):navigator.clearAppBadge?.().catch(()=>{});
 }
 let ED={},LOGS=[],eAt=0;
@@ -419,11 +538,11 @@ function logs(){
 }
 let ep=null;
 function editForm(id){const p=by(id);if(ep===id&&$('ew').value)return;ep=id;$('eform').reset();$('eerr').textContent='';$('et').textContent=`تعديل ${name(p)}`;$('eh').textContent=D.edit_url?`حسب الرسالة: ${KIND[p.kind0]}. بيانات الرسالة تبقى محفوظة.`:'التعديل غير مفعّل بعد.';
-  $('ek').innerHTML=KK.filter(k=>k!=='prop'||id>1000).map(k=>`<option value="${k}">${KIND[k]}</option>`).join('');$('ee').innerHTML='<option value="">اختر</option>'+[1,2,3,4,5].map(n=>`<option>${n}</option>`).join('');$('ek').value=p.kind;$('en').value=p.name;$('eo').value=p.en?.note||'';$('eu').hidden=!p.en;$('es').disabled=$('eu').disabled=!D.edit_url;
+  $('ek').innerHTML=KK.filter(k=>k!=='prop'||id>1000).map(k=>`<option value="${k}">${KIND[k]}</option>`).join('');$('ee').innerHTML='<option value="">اختر</option>'+[1,2,3,4,5].map(n=>`<option>${n}</option>`).join('');$('ek').value=p.kind;$('en').value=p.name;['lo','le','lx'].forEach(i=>$(i).innerHTML=YN.map(v=>`<option value="${v}">${v||'—'}</option>`).join(''));{const L=p.en?.legal||{};$('lo').value=L.off||'';$('le').value=L.enc||'';$('lx').value=L.other||'';$('lw').value=L.owner||fact(p,'المالك في السجلات');$('lt').value=L.type||'';$('lp').value=L.plot||'';$('leg').open=legalOn(p)}$('eo').value=p.en?.note||'';$('eu').hidden=!p.en;$('es').disabled=$('eu').disabled=!D.edit_url;
   try{$('ee').value=localStorage.getItem('kgm-emp')||'';$('eb').value=localStorage.getItem('kgm-by')||''}catch{}}
 const EERR={code:'رقم الموظف أو الرمز غير صحيح.',locked:'محاولات كثيرة خاطئة. انتظر 15 دقيقة.',busy:'موظف آخر يحفظ الآن. حاول مرة أخرى.',none:'لا يوجد تعديل للتراجع عنه.',bad:'المعلومات غير مكتملة.'};
 async function sendEdit(act){
-  const id=ep,p=by(id),d=c=>c.replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x)).trim(),q={act,id,emp:$('ee').value,code:d($('ec').value),who:$('eb').value.trim(),kind:$('ek').value,old:p.kind,name:$('en').value.trim(),note:$('eo').value.trim(),why:$('ew').value.trim()};
+  const id=ep,p=by(id),d=c=>c.replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x)).trim(),q={act,id,emp:$('ee').value,code:d($('ec').value),who:$('eb').value.trim(),kind:$('ek').value,old:p.kind,name:$('en').value.trim(),note:$('eo').value.trim(),why:$('ew').value.trim(),legal:{off:$('lo').value,enc:$('le').value,other:$('lx').value,owner:$('lw').value.trim(),type:$('lt').value.trim(),plot:$('lp').value.trim()}};
   if(!q.emp||!q.code||!q.who||act==='save'&&!q.why){$('eerr').textContent='اكتب رقم الموظف والرمز والاسم'+(act==='save'?' وسبب التعديل.':'.');return}
   $('es').disabled=$('eu').disabled=true;$('eerr').textContent='جارٍ الحفظ';
   try{const o=await(await fetch(D.edit_url,{method:'POST',body:JSON.stringify(q)})).json();if(!o.ok){$('eerr').textContent=EERR[o.error]||'تعذر الحفظ. حاول مرة أخرى.';return}

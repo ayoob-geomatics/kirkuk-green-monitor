@@ -148,7 +148,7 @@ def classify(d, parks, asof):
     for p in parks:
         r = rec[rec.park_id == p['park_id']]
         row = {'park_id': p['park_id'], 'name': p.get('name', ''), 'area_m2': p['area_m2'], 'note': p.get('note', ''), 'kind': p.get('kind', 'impl'),
-               **{k: p[k] for k in ('near', 'text', 'facts', 'need') if k in p},
+               **{k: p[k] for k in ('near', 'text', 'facts', 'need', 'planted_m2') if k in p},
                'lat': p['lat'], 'lon': p['lon'], 'weeks_used': len(r), 'status': 'no_data'}
         if len(r) >= 2:
             use_re = p['area_m2'] >= MIN_NDRE_AREA and r.NDRE_base.notna().all()
@@ -178,6 +178,19 @@ def clean(x):
     return x
 
 
+def years(d):
+    """لكل حديقة ولكل سنة: وسيط NDVI الربيع (آذار-أيار)، وقمته (المئين 90)، ونسبة الخضرة في الربيع، ووسيط الصيف (تموز-آب)"""
+    m, y, out = d.date.dt.month, d.date.dt.year, {}
+    for (k, yr), g in d.assign(y=y, m=m).groupby(['park_id', 'y']):
+        sp, su = g[g.m.between(3, 5)], g[g.m.between(7, 8)]
+        if len(sp) < 3 and len(su) < 3:
+            continue
+        ok = len(sp) >= 3
+        out.setdefault(k, []).append([int(yr), sp.NDVI.median() if ok else None, sp.NDVI.quantile(.9) if ok else None,
+                                      sp.green.median() if ok else None, su.NDVI.median() if len(su) >= 3 else None])
+    return out
+
+
 def build(ts, parks, weeks, sites=()):
     d, asof = anomalies(ts), weeks[-1]
     rows = classify(d, parks, asof)
@@ -186,7 +199,9 @@ def build(ts, parks, weeks, sites=()):
     ser = {k: [[r.week, r.NDVI, r.NDVI_base, r.NDRE, r.NDRE_base] for r in g.sort_values('date').itertuples()]
            for k, g in yr.groupby('park_id')}
     ring = {p['park_id']: p['ring'] for p in parks}
+    yrs = years(d)
     for r in rows:
+        r['years'] = yrs.get(r['park_id'], [])
         r['new'] = r['status'] == 'declining' and before[r['park_id']] != 'declining'
         r['series'], r['ring'] = ser.get(r['park_id'], []), [[round(x, 6), round(y, 6)] for x, y in ring[r['park_id']]]
     rows.sort(key=lambda r: (ORDER[r['status']], r.get('ndvi_change_adj', 0)))
